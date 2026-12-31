@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <!-- 本应用未启用 App Sandbox，仅做 Developer ID 签名 + 公证；
+         默认不附加任何特权，保持最小权限。 -->
+</dict>
+</plist>

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleName</key>
+    <string>ECHO 扫描</string>
+    <key>CFBundleDisplayName</key>
+    <string>ECHO 扫描</string>
+    <key>CFBundleExecutable</key>
+    <string>ECHO扫描</string>
+    <key>CFBundleIdentifier</key>
+    <string>local.echo.scan</string>
+    <key>CFBundleVersion</key>
+    <string>3.5.2</string>
+    <key>CFBundleShortVersionString</key>
+    <string>3.5.2</string>
+    <key>CFBundlePackageType</key>
+    <string>APPL</string>
+    <key>CFBundleIconFile</key>
+    <string>AppIcon</string>
+    <key>LSMinimumSystemVersion</key>
+    <string>13.0</string>
+    <key>LSApplicationCategoryType</key>
+    <string>public.app-category.productivity</string>
+    <key>NSHighResolutionCapable</key>
+    <true/>
+    <key>NSPrincipalClass</key>
+    <string>NSApplication</string>
+    <key>NSLocalNetworkUsageDescription</key>
+    <string>用于在局域网中自动发现并连接网络扫描仪。</string>
+    <key>NSBonjourServices</key>
+    <array>
+        <string>_uscan._tcp</string>
+        <string>_uscans._tcp</string>
+    </array>
+    <key>NSDocumentsFolderUsageDescription</key>
+    <string>用于把扫描件保存到“文稿”文件夹。</string>
+    <key>NSDesktopFolderUsageDescription</key>
+    <string>用于把扫描件保存到“桌面”文件夹。</string>
+    <key>NSDownloadsFolderUsageDescription</key>
+    <string>用于把扫描件保存到“下载”文件夹。</string>
+    <key>NSHumanReadableCopyright</key>
+    <string>本地工具 · 免驱网络扫描</string>
+</dict>
+</plist>
