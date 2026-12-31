@@ -1,6 +1,18 @@
 # ECHO 扫描
 
-macOS 上免驱的局域网扫描仪扫描工具：原生 Swift / AppKit 应用，支持 **eSCL（AirScan）** 与 **WSD / WS-Scan** 两类协议，不依赖厂商驱动或任何第三方库。仓库同时包含一个早期 Python 命令行版本（`echo_scan.py`，纯标准库，同样走 WSD）。
+**局域网扫描仪扫描工具**：macOS 原生 Swift / AppKit 应用，免驱连接同一局域网下的扫描仪，支持 **eSCL（AirScan）** 与 **WSD / WS-Scan** 两类协议，不依赖厂商驱动或任何第三方库。
+
+仓库同时包含一个早期 Python 命令行版本（`echo_scan.py`，纯标准库，同样走 WSD）。
+
+## 界面预览
+
+| 主界面 | 扫描中 |
+| --- | --- |
+| <img src="docs/screenshots/main.png" width="420" alt="主界面：选择扫描仪、来源、纸张、色彩、质量与保存位置"> | <img src="docs/screenshots/scanning.png" width="420" alt="扫描中：显示当前取回页数"> |
+
+| 设置与权限 | 扫描历史 |
+| --- | --- |
+| <img src="docs/screenshots/settings.png" width="360" alt="设置与权限：按日期或项目整理、命名模板、系统权限"> | <img src="docs/screenshots/history.png" width="520" alt="扫描历史：最近保存的扫描记录"> |
 
 ## 功能
 

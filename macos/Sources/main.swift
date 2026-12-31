@@ -111,6 +111,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         if let index = CommandLine.arguments.firstIndex(of: "--capture-history"), index + 1 < CommandLine.arguments.count {
             let path = CommandLine.arguments[index + 1]
             DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
+                controller.window?.orderOut(nil)
                 controller.showHistory()
                 DispatchQueue.main.asyncAfter(deadline: .now() + 1.2) {
                     if let window = controller.historyWindow {
@@ -279,6 +280,15 @@ final class MainWindowController: NSWindowController {
             // 自检：停在「未发现扫描仪」状态，用于核对下拉菜单与提示（不启动真实发现）
             demoNoDevice = true
             applyDiscovered([], preferHost: nil)
+        } else if ProcessInfo.processInfo.arguments.contains("--demo-connected") {
+            // 自检 / 截图：模拟已发现一台扫描仪，不访问网络也不写入用户配置
+            let demo = [ScanDevice(host: "192.168.1.31", name: "HP LaserJet Pro MFP M128fn",
+                                   esclPort: 80, wsdPort: 3911)]
+            devices = demo
+            rebuildDeviceMenu(selectHost: demo[0].host)
+            setPill("已发现 1 台扫描仪", dot: .systemGreen)
+            setStatus("准备就绪")
+            updateScanButton()
         } else {
             discoverScanners()
         }
