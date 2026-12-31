@@ -1,6 +1,6 @@
 # ECHO 扫描
 
-macOS 上免驱的局域网扫描工具：原生 Swift / AppKit 应用，支持 **eSCL（AirScan）** 与 **WSD / WS-Scan** 两类协议，不依赖厂商驱动或任何第三方库。仓库同时包含一个早期 Python 命令行版本（`hp_scan.py`，纯标准库，同样走 WSD）。
+macOS 上免驱的局域网扫描仪扫描工具：原生 Swift / AppKit 应用，支持 **eSCL（AirScan）** 与 **WSD / WS-Scan** 两类协议，不依赖厂商驱动或任何第三方库。仓库同时包含一个早期 Python 命令行版本（`hp_scan.py`，纯标准库，同样走 WSD）。
 
 ## 功能
 
