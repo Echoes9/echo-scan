@@ -23,8 +23,10 @@ macOS 上免驱的局域网扫描工具：原生 Swift / AppKit 应用，支持 
 
 从 [Releases](../../releases) 下载对应架构的安装包：
 
-- `ECHO扫描-<版本>-arm64.dmg`（Apple 芯片）
-- `ECHO扫描-<版本>-x86_64.dmg`（Intel）
+- `ECHO-Scan-<版本>-arm64.dmg`（Apple 芯片）
+- `ECHO-Scan-<版本>-x86_64.dmg`（Intel）
+
+> 本地构建产物的文件名为 `ECHO扫描-<版本>-<架构>.dmg`；GitHub Releases 不接受中文附件名，上传时已改为 `ECHO-Scan-...`，应用内容完全相同。
 
 打开 DMG，将 **ECHO扫描.app** 拖入「应用程序」文件夹即可。
 
