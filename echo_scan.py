@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
-"""HP LaserJet Pro MFP M128fn 无驱动扫描工具（macOS，纯标准库）。
+"""ECHO 扫描命令行工具（macOS，纯标准库）。
 
-原理：该机型没有可用的 AirScan/eSCL 任务接口，但开放了 WSD Scan 服务
-(TCP 3911, /scanner)。本脚本直接走 WSD 协议提交任务、取回 BMP 图像，
-再用系统自带的 sips 转成 PDF / JPEG / PNG，不需要安装 HP 驱动或任何依赖。
+原理：扫描仪通过 WSD Scan 服务
+(TCP 3911, /scanner) 接收任务。本脚本直接走 WSD 协议提交任务、取回图像，
+再用系统自带的 sips 转成 PDF / JPEG / PNG，不需要安装驱动或任何依赖。
 
 用法示例：
-    python3 hp_scan.py                          # 平板，A4，300dpi 灰度，输出 PDF
-    python3 hp_scan.py --source adf             # 自动进稿器，多页合成一个 PDF
-    python3 hp_scan.py --dpi 600 --color color  # 600dpi 彩色
-    python3 hp_scan.py --paper letter           # 纸张尺寸：a4/a5/b5/letter/legal/photo4x6
-    python3 hp_scan.py --format jpg --output ~/Desktop/scan.jpg
-    python3 hp_scan.py --host 192.168.1.31      # 指定 IP
+    python3 echo_scan.py                        # 平板，A4，300dpi 灰度，输出 PDF
+    python3 echo_scan.py --source adf           # 自动进稿器，多页合成一个 PDF
+    python3 echo_scan.py --dpi 600 --color color # 600dpi 彩色
+    python3 echo_scan.py --paper letter         # 纸张尺寸：a4/a5/b5/letter/legal/photo4x6
+    python3 echo_scan.py --format jpg --output ~/Desktop/scan.jpg
+    python3 echo_scan.py --host 192.168.1.31    # 指定 IP
 """
 
 from __future__ import annotations
@@ -32,7 +32,7 @@ import uuid
 WSA_NS = "http://schemas.xmlsoap.org/ws/2004/08/addressing"
 WSD_NS = "http://schemas.microsoft.com/windows/2006/08/wdp/scan"
 ACTION_PREFIX = "http://schemas.microsoft.com/windows/2006/08/wdp/scan/"
-OWNER_PREFIX = "hp-mac-scan"
+OWNER_PREFIX = "echo-scan"
 
 # 打印机通过 WSD 支持的分辨率；不在列表里的值会被固件静默降成 75dpi
 WSD_RESOLUTIONS = (75, 150, 300, 600, 1200)
@@ -265,7 +265,7 @@ def create_scan_job(
         "<sca:JobDescription>"
         f"<sca:JobName>{owner}</sca:JobName>"
         f"<sca:JobOriginatingUserName>{owner}</sca:JobOriginatingUserName>"
-        "<sca:JobInformation>hp-mac-scan</sca:JobInformation>"
+        "<sca:JobInformation>echo-scan</sca:JobInformation>"
         "</sca:JobDescription>\n"
         "<sca:DocumentParameters>"
         "<sca:Format>dib</sca:Format>"
@@ -574,10 +574,10 @@ def parse_region(raw: str | None, media: tuple[int, int]) -> tuple[int, int, int
 
 def main() -> int:
     ap = argparse.ArgumentParser(
-        description="HP LaserJet Pro MFP M128fn 无驱动扫描（WSD Scan，macOS 自带 sips 转换）",
+        description="ECHO 扫描（WSD Scan，macOS 自带 sips 转换）",
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
-    ap.add_argument("--host", default=os.environ.get("HP_SCAN_HOST", "YW-3.local"),
+    ap.add_argument("--host", default=os.environ.get("ECHO_SCAN_HOST", "YW-3.local"),
                     help="打印机主机名或 IP（默认 YW-3.local）")
     ap.add_argument("--source", choices=("platen", "adf"), default="platen",
                     help="platen=平板玻璃，adf=自动进稿器（可多页）；默认 platen")
@@ -687,7 +687,7 @@ def main() -> int:
             raise SystemExit("扫描仪返回的页面全黑（可能未就绪），请稍后重试。")
         raise SystemExit("没有取到任何扫描页。")
 
-    with tempfile.TemporaryDirectory(prefix="hp-scan-") as tmp:
+    with tempfile.TemporaryDirectory(prefix="echo-scan-") as tmp:
         bmp_paths = []
         for idx, data in enumerate(pages):
             p = os.path.join(tmp, f"page-{idx}.bmp")

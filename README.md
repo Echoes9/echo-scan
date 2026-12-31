@@ -1,6 +1,6 @@
 # ECHO 扫描
 
-macOS 上免驱的局域网扫描仪扫描工具：原生 Swift / AppKit 应用，支持 **eSCL（AirScan）** 与 **WSD / WS-Scan** 两类协议，不依赖厂商驱动或任何第三方库。仓库同时包含一个早期 Python 命令行版本（`hp_scan.py`，纯标准库，同样走 WSD）。
+macOS 上免驱的局域网扫描仪扫描工具：原生 Swift / AppKit 应用，支持 **eSCL（AirScan）** 与 **WSD / WS-Scan** 两类协议，不依赖厂商驱动或任何第三方库。仓库同时包含一个早期 Python 命令行版本（`echo_scan.py`，纯标准库，同样走 WSD）。
 
 ## 功能
 
@@ -76,15 +76,15 @@ NOTARY_PROFILE="你的 notarytool profile" \
 
 ## 命令行版本（Python 3，纯标准库）
 
-`hp_scan.py` 是早期的命令行实现，通过 WSD Scan 协议提交任务并取回图像，再用系统自带的 `sips` 转换格式。
+`echo_scan.py` 是早期的命令行实现，通过 WSD Scan 协议提交任务并取回图像，再用系统自带的 `sips` 转换格式。
 
 ```bash
-python3 hp_scan.py                               # 平板，A4，300dpi 灰度，输出 PDF
-python3 hp_scan.py --source adf                  # 进稿器，多页合成一个 PDF
-python3 hp_scan.py --dpi 600 --color color       # 600dpi 彩色
-python3 hp_scan.py --format jpg --output ~/Desktop/scan.jpg
-python3 hp_scan.py --host 192.168.1.31           # 指定设备地址
-python3 hp_scan.py --help                        # 查看全部参数（纸张尺寸、扫描区域等）
+python3 echo_scan.py                               # 平板，A4，300dpi 灰度，输出 PDF
+python3 echo_scan.py --source adf                  # 进稿器，多页合成一个 PDF
+python3 echo_scan.py --dpi 600 --color color       # 600dpi 彩色
+python3 echo_scan.py --format jpg --output ~/Desktop/scan.jpg
+python3 echo_scan.py --host 192.168.1.31           # 指定设备地址
+python3 echo_scan.py --help                        # 查看全部参数（纸张尺寸、扫描区域等）
 ```
 
 也可以直接双击 `扫描.command`。
@@ -92,7 +92,7 @@ python3 hp_scan.py --help                        # 查看全部参数（纸张�
 ## 项目结构
 
 ```
-hp-scan/
+echo-scan/
 ├── macos/
 │   ├── Sources/            # Swift 源码
 │   │   ├── main.swift          # 应用入口、主窗口与扫描流程控制
@@ -107,7 +107,7 @@ hp-scan/
 │   ├── build.sh            # 构建与打包 DMG
 │   ├── icon.swift          # 图标生成
 │   └── echo.entitlements
-├── hp_scan.py              # Python 命令行版本
+├── echo_scan.py            # Python 命令行版本
 └── 扫描.command             # 双击运行命令行版本
 ```
 
