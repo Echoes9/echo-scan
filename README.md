@@ -1,8 +1,8 @@
 # ECHO 扫描
 
-**局域网扫描仪扫描工具**：macOS 原生 Swift / AppKit 应用，免驱连接同一局域网下的扫描仪，支持 **eSCL（AirScan）** 与 **WSD / WS-Scan** 两类协议，不依赖厂商驱动或任何第三方库。
+**局域网扫描仪扫描工具**：免驱连接同一局域网下的扫描仪，支持 **eSCL（AirScan）** 与 **WSD / WS-Scan** 两类协议，不依赖厂商驱动或任何第三方库。
 
-仓库同时包含一个早期 Python 命令行版本（`echo_scan.py`，纯标准库，同样走 WSD）。
+提供 macOS 原生 Swift / AppKit 应用与 Android 原生应用（Java），仓库同时包含一个早期 Python 命令行版本（`echo_scan.py`，纯标准库，同样走 WSD）。
 
 ## 界面预览
 
@@ -13,6 +13,12 @@
 | 设置与权限 | 扫描历史 |
 | --- | --- |
 | <img src="docs/screenshots/settings.png" width="360" alt="设置与权限：按日期或项目整理、命名模板、系统权限"> | <img src="docs/screenshots/history.png" width="520" alt="扫描历史：最近保存的扫描记录"> |
+
+Android 版：
+
+| 主界面 | 设置 | 扫描历史 |
+| --- | --- | --- |
+| <img src="docs/screenshots/android-main.png" width="240" alt="Android 主界面"> | <img src="docs/screenshots/android-settings.png" width="240" alt="Android 设置"> | <img src="docs/screenshots/android-history.png" width="240" alt="Android 扫描历史"> |
 
 ## 功能
 
@@ -27,20 +33,23 @@
 
 ## 系统要求
 
-- macOS 13.0 及以上
-- Apple 芯片（arm64）或 Intel（x86_64）
+- macOS 版：macOS 13.0 及以上，Apple 芯片（arm64）或 Intel（x86_64）
+- Android 版：Android 8.0（API 26）及以上，arm64 / x86_64 设备
 - 与扫描仪处于同一局域网
 
 ## 下载安装
 
-从 [Releases](../../releases) 下载对应架构的安装包：
+从 [Releases](../../releases) 下载对应平台的安装包：
 
-- `ECHO-Scan-<版本>-arm64.dmg`（Apple 芯片）
-- `ECHO-Scan-<版本>-x86_64.dmg`（Intel）
+- `ECHO-Scan-<版本>-arm64.dmg`（macOS，Apple 芯片）
+- `ECHO-Scan-<版本>-x86_64.dmg`（macOS，Intel）
+- `ECHO-Scan-<版本>-android.apk`（Android）
 
 > 本地构建产物的文件名为 `ECHO扫描-<版本>-<架构>.dmg`；GitHub Releases 不接受中文附件名，上传时已改为 `ECHO-Scan-...`，应用内容完全相同。
 
 打开 DMG，将 **ECHO扫描.app** 拖入「应用程序」文件夹即可。
+
+Android 版直接安装 APK（需在系统设置中允许「安装未知应用」；也可通过 `adb install` 安装）。
 
 > 本应用使用 ad-hoc 本地签名，未经过 Apple Developer ID 公证。首次打开时请在「应用程序」中右键点击应用 → 选择「打开」；若提示「已损坏，无法打开」，请在终端执行：
 >
@@ -61,7 +70,7 @@
 
 输出目录、命名模板、整理方式可在右上角齿轮「设置」中调整。
 
-## 从源码构建
+## 从源码构建（macOS）
 
 需要 Xcode 命令行工具（`swiftc`，可通过 `xcode-select --install` 安装）。
 
@@ -85,6 +94,25 @@ SIGN_ID="Developer ID Application: 你的名字 (TEAMID)" \
 NOTARY_PROFILE="你的 notarytool profile" \
 ./build.sh
 ```
+
+## Android 版
+
+Android 原生应用（Java + AndroidX / Material，无 Kotlin 依赖），当前版本 `v1.0.0`：
+
+- **协议与发现**：与桌面版一致——Bonjour / NSD（`_uscan._tcp`）、WS-Discovery UDP 3702 组播、网段端口扫描兜底；找不到时可手动输入 `IP`、`主机:端口` 或 `https://…`。扫描优先走 eSCL，设备未实现 `ScanJobs` 时自动回退 WSD。
+- **扫描能力**：平板 / 进稿器、A4 / A5 / B5 / Letter / Legal / 6 寸照片、彩色 / 灰度 / 黑白、75–1200 dpi、PDF / JPEG / PNG；进稿器多页逐页回传并自动 180° 纠正；全黑无效帧自动跳过并记录跳过页数。
+- **保存与命名**：保存到系统「文档/ECHO扫描」（Android 10+ 通过 MediaStore 写入，无需存储权限）；支持不新建文件夹 / 按日期 / 按项目整理，10 种命名预设 + 自定义模板，占位符与桌面版一致（`{date}` `{time}` `{seq}` `{project}` `{dpi}` `{color}` `{source}` `{pages}` `{page}`），`{seq}` 为当天跨批次连续编号。
+- **历史记录**：保留最近 30 条，点击即可用系统应用打开 PDF / 图片。
+- **与桌面版的差异**：Android 版为独立实现与独立版本线（从 `v1.0.0` 开始）；不包含桌面版的 WSD 任务预热；保存目录固定为「文档/ECHO扫描」；高分辨率（600/1200 dpi）扫描需要较多内存，建议手机端优先使用 150–300 dpi。
+
+构建（需要 JDK 17 与 Android SDK，安装 `platforms;android-35` 与 `build-tools;35.0.0`）：
+
+```bash
+cd android
+./gradlew assembleRelease      # 产物：app/build/outputs/apk/release/app-release.apk
+```
+
+发布版默认使用项目配置的签名密钥（`android/keystore.properties`，不提交到仓库）；未配置时回退为 debug 签名，便于本地调试。
 
 ## 命令行版本（Python 3，纯标准库）
 
@@ -119,6 +147,20 @@ echo-scan/
 │   ├── build.sh            # 构建与打包 DMG
 │   ├── icon.swift          # 图标生成
 │   └── echo.entitlements
+├── android/
+│   ├── app/src/main/java/com/echoes9/echoscan/
+│   │   ├── MainActivity.java       # 主界面与扫描流程
+│   │   ├── SettingsActivity.java   # 保存与命名设置
+│   │   ├── HistoryActivity.java    # 扫描历史
+│   │   ├── Discovery.java          # NSD / WS-Discovery / 网段扫描
+│   │   ├── ESCLScanner.java        # eSCL 客户端
+│   │   ├── WSDScanner.java         # WSD 客户端（SOAP / MTOM / DIB）
+│   │   ├── ImagePipeline.java      # 图像提取解码、黑页检测、暂存与 MediaStore 保存
+│   │   ├── PdfWriter.java          # 多页 PDF 合并（DCTDecode 直接嵌入）
+│   │   ├── OutputSettings.java     # 命名模板与连续编号
+│   │   └── Ui.java                 # 磨砂玻璃风格 UI 构件
+│   ├── build.gradle / settings.gradle / gradlew
+│   └── app/build.gradle
 ├── echo_scan.py            # Python 命令行版本
 └── 扫描.command             # 双击运行命令行版本
 ```
@@ -130,7 +172,7 @@ echo-scan/
 
 ## 隐私
 
-应用仅在局域网内与扫描仪直接通信，无云端服务、无遥测、不收集任何数据。设置与历史记录保存在本机 `UserDefaults`（bundle id：`local.echo.scan`）。
+应用仅在局域网内与扫描仪直接通信，无云端服务、无遥测、不收集任何数据。macOS 版设置与历史记录保存在本机 `UserDefaults`（bundle id：`local.echo.scan`）；Android 版保存在应用私有 `SharedPreferences`（包名：`com.echoes9.echoscan`），扫描件写入系统「文档/ECHO扫描」。
 
 ## 许可证
 

@@ -11,3 +11,14 @@
 # Python 缓存
 __pycache__/
 *.py[cod]
+
+# Android 本地构建工具链与构建产物
+/.toolchain/
+/android/.gradle/
+/android/build/
+/android/app/build/
+/android/local.properties
+
+# Android 签名文件
+/android/keystore.properties
+*.jks
